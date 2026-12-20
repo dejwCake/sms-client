@@ -36,11 +36,11 @@ docker compose run --rm php-qa composer normalize
 ```
 
 A change is done when phpcs, phpstan, phpmd and the test suite are green. CI runs the tests on
-every supported PHP version (8.4, 8.5).
+every supported PHP version (8.4, 8.5, 8.6).
 
 ## Code conventions
 
-- PHP `^8.4` — code must run on 8.4, so nothing 8.5-only. Plain PHP: **no Laravel dependency**,
+- PHP `^8.4` — code must run on 8.4, so nothing 8.5- or 8.6-only. Plain PHP: **no Laravel dependency**,
   keep it that way. Every file starts with `declare(strict_types=1);`.
 - **No helpers, no Facades** — dependencies come in through the constructor.
 - Constructor property promotion. `final` classes and `readonly` wherever possible — prefer a
@@ -58,7 +58,7 @@ every supported PHP version (8.4, 8.5).
 
 ## Testing conventions
 
-- PHPUnit 12, no Testbench. Test namespaces mirror `src/` (`tests/Unit/Drivers/TwilioTest.php`).
+- PHPUnit 13, no Testbench. Test namespaces mirror `src/` (`tests/Unit/Drivers/TwilioTest.php`).
 - Several tested methods of one class → a directory named after the class with one
   `<Method>Test.php` per method (new tests; existing driver tests are one file per class).
 - Assertions are static: `self::assert*()`. Mark the subject with `#[CoversClass]`.

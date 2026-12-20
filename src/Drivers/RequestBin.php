@@ -77,7 +77,7 @@ final readonly class RequestBin implements Driver
     public function sendRequest(array $message): bool
     {
         try {
-            $this->client->request('POST', $this->getEndpoint(), $message);
+            $this->client->request('POST', $this->getEndpoint(), ['form_params' => $message]);
         } catch (GuzzleClientException) {
             throw new ClientException();
         } catch (GuzzleServerException) {

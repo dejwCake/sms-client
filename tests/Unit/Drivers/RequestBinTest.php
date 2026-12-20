@@ -89,6 +89,12 @@ final class RequestBinTest extends TestCase
         $response = $this->createStub(ResponseInterface::class);
         $driver = $this->makeDriver($client, $response);
         self::assertTrue($driver->sendRequest($msg));
+        $request = $mock->getLastRequest();
+        self::assertNotNull($request);
+        self::assertSame('POST', $request->getMethod());
+        self::assertSame('https://requestb.in/blah', (string) $request->getUri());
+        self::assertSame('application/x-www-form-urlencoded', $request->getHeaderLine('Content-Type'));
+        self::assertSame(http_build_query($msg), (string) $request->getBody());
     }
 
     public function testThrowsClientExceptionOn400(): void
